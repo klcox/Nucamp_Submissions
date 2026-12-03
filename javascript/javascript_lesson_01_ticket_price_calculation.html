@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dinner Theatre</title>
+
+</head>
+
+<body>
+    
+    <h1>Dinner Theatre</h1>
+
+    <ul style="font-size: 1.5rem;">
+        <li>General Admission: $20</li>
+        <li>Child <span style="font-style: italic;">(12 and under)</span> & Senior <span style="font-style: italic;">(65+)</span> Admission: $10</li>
+        <li>Matinee Discount: $3</li>
+    </ul>
+
+    <button type="button" style="font-size: 1.3rem; padding: 5px; border-radius: 6px;" onclick="buyTicket()">Calculate Ticket Cost</button>
+
+    <script>
+
+        const GENERAL_ADMISSION_TICKET_COST = 20;
+        const CHILD_AND_SENIOR_TICKET_COST = 10; 
+        const MATINEE_DISCOUNT = 3;      
+        
+        function buyTicket() {
+
+            // Age validation
+
+            const age = prompt("What is your age?");  
+
+            if (age === null) {
+                return;
+            }
+
+            let numericAge;
+            
+            try {
+                numericAge = Number(age.trim());
+
+                if (isNaN(numericAge) || (numericAge < 1) || (numericAge > 100)){
+                    throw new Error("Age must be a valid number between 1 and 100. Please try again.");                    
+                }
+
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+                return;
+            }
+
+
+            // Base Cost determination
+
+            let baseCost = getBaseTicketCost(numericAge);  
+
+
+            // Matinee Validation & Calculation
+
+            const isMatinee = prompt("Are you attending a matinee show? (Y/N)"); 
+            
+            if (isMatinee === null) {
+                return;
+            }
+            
+            let finalCost;
+            
+            try {                
+
+                if (["yes", "y"].includes(isMatinee.toLowerCase())) {
+                    finalCost = applyMatineeDiscount(baseCost, isMatinee);                    
+                } else if (["no", "n"].includes(isMatinee.toLowerCase())) {
+                    finalCost = baseCost;
+                } else {
+                    throw new Error("Invalid response.")
+                }
+
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+                return;
+            }          
+
+
+            // Result
+
+            alert(`Your ticket will cost: $${finalCost}.`);
+        }      
+
+
+        function getBaseTicketCost(age) {
+            if ((age <= 12) || (age >= 65)) {
+                return CHILD_AND_SENIOR_TICKET_COST;
+            } 
+
+            return GENERAL_ADMISSION_TICKET_COST;
+        }
+
+
+        function applyMatineeDiscount(basecost, isMatinee) {
+            return basecost - MATINEE_DISCOUNT;
+          
+        }
+
+    </script>
+
+</body>
+
+</html>
