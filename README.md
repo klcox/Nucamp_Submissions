@@ -4,7 +4,7 @@ This repo contains projects and select assignments submitted as part of my studi
 
 | Course | Assignment Folder | Project | Details |
 |-|-|-|-|
-| JavaScript | [JavaScript](javascript/) | *TBA* | *TBA* |
+| JavaScript | [javascript](javascript/) | *TBA* | *TBA* |
 | React | *TBA* | *TBA* | *TBA* |
 | React Native | *TBA* | *TBA* | *TBA* |
 | Capstone | *N/A* | *TBA* | *TBA* |
