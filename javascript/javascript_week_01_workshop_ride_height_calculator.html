@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wild Waves Aquatic Park</title>
+
+    <style>
+
+        th {
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 10px 15px;
+        }
+
+        td {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 5px 15px 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Wild Waves Aquatic Park</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Attraction
+                </th>
+                <th>
+                    Minimum Height (inches)
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    Wave Pool
+                </td>
+                <td>
+                    42
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Waterslide
+                </td>
+                <td>
+                    48
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Lazy River
+                </td>
+                <td>
+                    36
+                </td>
+            </tr>
+        </tbody>        
+    </table>    
+
+    <button type="button" style="font-size: 1.3rem; padding: 5px; margin: 20px; border-radius: 6px;" onclick="checkRideEligibility()">Check Ride Eligibility</button>
+
+    <script>
+
+        const WAVE_POOL_MIN_HEIGHT = 42;
+    	const WATERSLIDE_MIN_HEIGHT = 48;
+    	const LAZY_RIVER_MIN_HEIGHT = 36;
+
+
+        // =============
+        // VERIFY HEIGHT
+        // =============
+
+
+        function verifyHeight(attraction, height) {            
+            if ((attraction === "wave") && (height >= WAVE_POOL_MIN_HEIGHT)){
+                return true;
+            } else if ((attraction === "water") && (height >= WATERSLIDE_MIN_HEIGHT)){
+                return true;
+            } else if ((attraction === "river") && (height >= LAZY_RIVER_MIN_HEIGHT)){
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        // ===================
+        // GET ATTRACTION TYPE
+        // ===================
+
+
+        function getAttractionType() {
+            let attractionType = prompt("Which attraction would you like to ride? Enter 'wave' for wave pool, 'water' for waterslide, or 'river' for lazy river.");            
+
+            if (attractionType === null) {  // If user clicks 'Cancel'
+                return;
+            }
+
+            attractionType = attractionType.trim().toLowerCase();
+
+            if (!["wave", "water", "river"].includes(attractionType)) {
+                alert("Error: Invalid ride selection. Please try again.");
+                return;
+            }
+
+            console.log(`User's selected attraction is: ${attractionType}`);
+
+            return attractionType;
+        }
+
+
+        // ===============
+        // GET USER HEIGHT
+        // ===============
+
+
+        function getUserHeight() {
+            let userHeight = prompt("What is your height in inches?");
+
+            if (userHeight === null) {  // If user clicks 'Cancel'
+                return;
+            }
+
+            userHeight = userHeight.trim();
+
+            let numericUserHeight;
+
+            try {
+                numericUserHeight = Number(userHeight);
+
+                if (Number.isNaN(numericUserHeight) || (numericUserHeight < 15) || (numericUserHeight > 84)){
+                    throw new Error("Height must be a valid number between 15 and 84. Please try again.");              
+                }
+
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+                return;
+            }
+
+            console.log(`User's height is: ${numericUserHeight} inches`);
+
+            return numericUserHeight;
+        }
+
+
+        // =======================
+        // CHECK RIDING WITH ADULT
+        // =======================
+
+
+        function checkRidingWithAdult() {
+            let isWithAdult = prompt("Will you be riding with an adult? Enter 'Y' for Yes or 'N' for No.");
+
+            if (isWithAdult === null) {  // If user clicks 'Cancel'
+                return;
+            }
+            
+            isWithAdult = isWithAdult.trim().toLowerCase();
+
+            if (["y", "yes"].includes(isWithAdult)) {
+                isWithAdult = true;         
+                console.log("User is riding with an adult.");                
+                return isWithAdult;
+            } else if (["n", "no"].includes(isWithAdult)) {
+                isWithAdult = false;
+                console.log("User is not riding with an adult.");
+                return isWithAdult;
+            } else {
+                alert("Error: Invalid response. Please try again.");
+                return;
+            }
+        }
+
+
+
+        // ==============================
+        // MAIN - VERIFY RIDE ELIGIBILITY
+        // ==============================
+
+
+        function checkRideEligibility() {
+           
+            const attractionType = getAttractionType();
+
+            if (!attractionType) {
+                return;
+            }
+            
+
+            const userHeight = getUserHeight();
+
+            if (!userHeight) {
+                return;
+            }
+      
+
+            const isTallEnough = verifyHeight(attractionType, userHeight);
+
+
+            const isWithAdult = checkRidingWithAdult();
+
+            if (isWithAdult === undefined) {
+                return;
+            }
+
+
+            // Check eligibility for all attractions & display results
+
+            if ((userHeight > WAVE_POOL_MIN_HEIGHT) && isWithAdult){
+                alert("You are eligible to ride ALL attractions!");
+            } else if (isTallEnough) {            
+                alert("You are eligible to ride the attraction!");
+            } else {
+                alert("You are not tall enough to ride the attraction.");
+            }
+        }        
+
+    </script>
+    
+</body>
+
+</html>
