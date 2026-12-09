@@ -3,7 +3,7 @@
 | Week | Topics | Details |
 |---|---|---|
 | 01 | Functions, If/Switch, Operators | <ul><li>[Practice](javascript_week_01_practice_ticket_price_calculation.html): Simple ticket price calculator for a Dinner Theatre</li><li>[Workshop](javascript_week_01_workshop_ride_height_calculator.html): Ride Height Calculator for an Aquatic Theme Park</li></ul> |
-| 02 | *TBA* | *TBA* |
+| 02 | Loops, Arrays, Arrow Functions | <ul><li>[Practice](javascript_week_02_practice_dice_game): Dice game using a for loop and alerts</li><li>Workshop: TBA</li></ul> |
 | 03 | *TBA* | *TBA* |
 | 04 | *TBA* | *TBA* |
 | 05 | *TBA* | *TBA* |
