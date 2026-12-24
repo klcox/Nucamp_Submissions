@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matching Game</title>
+
+    <style>        
+        p{
+            font-size: 1.2rem;
+            width: 750px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            font-size: 1.2rem;
+            margin: 0px 0px 90px;
+            border-radius: 4px;          
+        }
+        
+        div {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+        }
+
+        #rightSide {
+            left: 500px;
+            border-left: 1px solid;
+        }
+
+        img {
+            position: absolute;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Matching Game</h1>
+
+    <h2>Instructions:</h2>
+    
+    <p>A group of smiley faces will display on the left and right sides of the game board. Each round, find and click on the ONE extra smiley face located on the LEFT side of the board. Clicking the correct smiley face will allow you to continue to the next round. Clicking an incorrect smiley face will end the game. As you continue, the game will become progressively harder.</p> 
+    
+    <button type="button" onclick="setLevel(event, false)">Reset Game</button>
+
+    <div id="leftSide"></div>
+    <div id="rightSide"></div>    
+
+    <script>
+
+        window.addEventListener("load", generateFaces);
+
+        let numberOfFaces = 5;
+        const theLeftSide = document.getElementById("leftSide");
+        const theRightSide = document.getElementById("rightSide");
+        const nextLevel = (event) => setLevel(event, true);
+
+
+        function generateFaces() {
+            for (let i = 0; i < numberOfFaces; i++) {
+                let face = document.createElement("img");
+                face.src = "images/smile.png";
+
+                let randomTop = Math.floor((Math.random() * 400) + 1);
+                let randomLeft = Math.floor((Math.random() * 400) + 1);
+                face.style.top = randomTop + "px";
+                face.style.left = randomLeft + "px";
+
+                theLeftSide.appendChild(face);
+            }
+
+            const leftSideImages = theLeftSide.cloneNode(true);
+            leftSideImages.removeChild(leftSideImages.lastChild);
+            theRightSide.appendChild(leftSideImages);
+
+            theLeftSide.lastChild.addEventListener("click", nextLevel);
+            document.body.addEventListener("click", gameOver);
+        }
+
+
+        function setLevel(event, nextLevel) {
+            event.stopPropagation();
+
+            document.body.removeEventListener("click", gameOver);
+
+            while (theLeftSide.firstChild) {
+                theLeftSide.removeChild(theLeftSide.firstChild);
+            }
+
+            while (theRightSide.firstChild) {
+                theRightSide.removeChild(theRightSide.firstChild);
+            }
+
+            if (nextLevel) {
+                numberOfFaces += 5;
+            } else {
+                numberOfFaces = 5;
+            }
+            
+            generateFaces();
+        }
+
+
+        function gameOver() {
+            alert("Game over! Click 'Reset Game' to start a new game.");
+
+            theLeftSide.lastChild.removeEventListener("click", nextLevel);
+            document.body.removeEventListener("click", gameOver);
+        }  
+
+    </script>
+    
+</body>
+
+</html>
