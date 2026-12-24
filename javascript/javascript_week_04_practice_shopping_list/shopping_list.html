@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping List App</title>
+
+    <style>
+        body {
+            font: 1.2rem Serif;
+        }
+        
+        ul {
+            list-style-type: "\2610 ";
+            cursor: pointer;
+        }
+
+        li {
+            padding: 10px;
+        }
+
+        p {
+            font-style: italic;
+        }
+
+        label {
+            font-size: 1.3rem;
+        }
+
+        input {
+            font: inherit;
+            padding: 10px 30px;
+            margin: 0px 10px;
+        }
+
+        button {
+            font: inherit;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>My Shopping List</h1>
+
+    <form id="myForm" class="no-print">
+
+        <label for="item">Add an item:</label>
+        <input id="item" type="text" name="item">
+        <button onclick="getItem(event)">Add</button>
+
+    </form>
+
+    <ul id="shoppingList">
+        <!-- list items will go into this ul via DOM manipulation -->
+    </ul>
+
+    <script src="javascript/shopping_list.js"></script>
+
+</body>
+
+</html>
